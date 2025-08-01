@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Renildo Lanches - Cardápio</title>
+  <style>
+    :root {
+      --cor-fundo-escuro: #000000e6;
+      --cor-clara: #ffffff;
+      --cor-destaque: #7e2918;
+      --cor-hover: #b33a2b;
+      --texto-suave: #ccc;
+    }* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background-color: #111;
+  color: var(--cor-clara);
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: var(--cor-destaque);
+}
+
+.cardapio {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.item {
+  background-color: #222;
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 16px;
+  width: 250px;
+  text-align: center;
+}
+
+.item h3 {
+  margin-bottom: 8px;
+  font-size: 1.2rem;
+}
+
+.item p {
+  color: var(--texto-suave);
+  margin-bottom: 10px;
+}
+
+.item button {
+  background-color: var(--cor-destaque);
+  color: var(--cor-clara);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.item button:hover {
+  background-color: var(--cor-hover);
+}
+
+.carrinho {
+  margin-top: 40px;
+  padding: 20px;
+  background-color: #1a1a1a;
+  border-radius: 12px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.carrinho h2 {
+  margin-bottom: 10px;
+}
+
+.carrinho ul {
+  list-style: none;
+  padding: 0;
+}
+
+.carrinho li {
+  margin: 8px 0;
+}
+
+#enviarPedido {
+  margin-top: 20px;
+  background-color: green;
+  border: none;
+  color: white;
+  padding: 12px 24px;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#enviarPedido:hover {
+  background-color: darkgreen;
+}
+
+  </style>
+</head>
+<body>
+  <h1>Cardápio - Renildo Lanches</h1>
+  <div class="cardapio" id="cardapio"></div>  <div class="carrinho">
+    <h2>🛒 Carrinho</h2>
+    <ul id="listaCarrinho"></ul>
+    <button id="enviarPedido">Enviar Pedido pelo WhatsApp</button>
+  </div>  <script>
+    const produtos = [
+      { nome: 'X-Salada', descricao: 'Hambúrguer, queijo, alface, tomate', preco: 18.00 },
+      { nome: 'X-Bacon', descricao: 'Hambúrguer, bacon, queijo, molho especial', preco: 20.00 },
+      { nome: 'Refrigerante Lata', descricao: 'Coca-Cola, Guaraná, Pepsi', preco: 5.00 },
+      { nome: 'Batata Frita', descricao: 'Porção individual', preco: 8.00 },
+    ];
+
+    const carrinho = [];
+
+    function renderizarCardapio() {
+      const container = document.getElementById('cardapio');
+      produtos.forEach((item, index) => {
+        const div = document.createElement('div');
+        div.className = 'item';
+        div.innerHTML = `
+          <h3>${item.nome}</h3>
+          <p>${item.descricao}</p>
+          <p><strong>R$ ${item.preco.toFixed(2)}</strong></p>
+          <button onclick="adicionarCarrinho(${index})">Adicionar</button>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function adicionarCarrinho(index) {
+      carrinho.push(produtos[index]);
+      atualizarCarrinho();
+    }
+
+    function atualizarCarrinho() {
+      const lista = document.getElementById('listaCarrinho');
+      lista.innerHTML = '';
+      carrinho.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = `${item.nome} - R$ ${item.preco.toFixed(2)}`;
+        lista.appendChild(li);
+      });
+    }
+
+    document.getElementById('enviarPedido').addEventListener('click', () => {
+      if (carrinho.length === 0) return alert('Seu carrinho está vazio!');
+
+      let mensagem = '*Pedido para Renildo Lanches:*\n';
+      let total = 0;
+      carrinho.forEach(item => {
+        mensagem += `• ${item.nome} - R$ ${item.preco.toFixed(2)}\n`;
+        total += item.preco;
+      });
+      mensagem += `\n*Total: R$ ${total.toFixed(2)}*`;
+      const url = `https://Wa.me/5543996350864?text=${encodeURIComponent(mensagem)}`;
+      window.open(url, '_blank');
+    });
+
+    renderizarCardapio();
+  </script></body>
+</html>
